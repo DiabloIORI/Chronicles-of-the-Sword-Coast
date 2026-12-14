@@ -25,8 +25,8 @@ COPY_EXISTING ~QCSUBH01.ARE~ ~override/QCSUBH01.ARE~
   // ARE container structure: type +0x24, lock difficulty +0x26, flags +0x28,
   // key resource +0x78. Chest01 is container index 1.
   WRITE_SHORT (container_offset + 0xc0 + 0x24) 7
-  WRITE_SHORT (container_offset + 0xc0 + 0x26) 60
-  WRITE_LONG  (container_offset + 0xc0 + 0x28) 1
+  WRITE_SHORT (container_offset + 0xc0 + 0x26) 100 // Key-only lock: cannot be bashed or picked
+  WRITE_LONG  (container_offset + 0xc0 + 0x28) 5 // Locked + magically locked: key required, not pickable
   WRITE_ASCII (container_offset + 0xc0 + 0x78) ~QCEKEY~ #8
 
   // Auntie Ethel is a permanent actor in the interior area.

@@ -4,7 +4,7 @@
 // Dwarf Commoner at 462,838, wandering.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBDWR02")
 THEN
   RESPONSE #100

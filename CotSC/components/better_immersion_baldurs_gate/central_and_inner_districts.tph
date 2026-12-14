@@ -435,6 +435,24 @@ COPY_EXISTING ~FEAR.CRE~ ~override/BIBDWR18.CRE~
   REMOVE_CRE_ITEMS
 BUT_ONLY_IF_IT_CHANGES
 
+// BG0304 commoner: the area script creates BIB3041 and its dialogue is compiled below.
+// Use a standard, neutral human commoner chassis (also used for BIBBAK01).
+COPY_EXISTING ~NALBARG.CRE~ ~override/BIB3041.CRE~
+  SAY NAME1 @2014
+  SAY NAME2 @2014
+  WRITE_ASCII 0x2cc ~BIB3041~ #8
+  WRITE_ASCII 0x280 ~BIB3041~ #32
+  WRITE_ASCII 0x248 ~ ~ #8
+  WRITE_ASCII 0x250 ~ ~ #8
+  WRITE_ASCII 0x258 ~ ~ #8
+  WRITE_ASCII 0x260 ~ ~ #8
+  WRITE_ASCII 0x268 ~ ~ #8
+  WRITE_BYTE 0x270 128
+  WRITE_BYTE 0x92 12
+  WRITE_BYTE 0x93 2
+  REMOVE_CRE_ITEMS
+BUT_ONLY_IF_IT_CHANGES
+
 COMPILE ~CotSC/better_immersion_beregost/bg0304_baldurs_gate.d~ USING ~CotSC/translation/%LANGUAGE%/better_immersion_beregost/bg0304_baldurs_gate.tra~
 COMPILE ~CotSC/better_immersion_beregost/bg0304_baldurs_gate.baf~
 EXTEND_TOP ~BG0304.BCS~ ~CotSC/better_immersion_beregost/bg0304_baldurs_gate.baf~

@@ -5,7 +5,7 @@
 // v75 added civilian spawns.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBBOY75")
 THEN
   RESPONSE #100

@@ -292,6 +292,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -315,6 +329,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20016
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHAL01.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -327,6 +342,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -350,6 +379,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20017
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHAL02.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -362,6 +392,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -385,6 +429,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20018
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBETSY.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -397,6 +442,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -420,6 +479,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20019
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBELF01.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -432,6 +492,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -455,6 +529,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20020
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHAL03.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -467,6 +542,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -490,6 +579,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20021
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDOG01.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -502,6 +592,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -525,6 +629,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20022
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDOG02.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -537,6 +642,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -560,6 +679,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20023
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDWR01.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -572,6 +692,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -595,6 +729,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20024
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHAL04.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -607,6 +742,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -630,6 +779,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20025
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHAL05.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -642,6 +792,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -665,6 +829,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20026
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHLF75.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -677,6 +842,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -700,6 +879,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20027
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBKAV75.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -712,6 +892,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -735,6 +929,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20028
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBELF02.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -747,6 +942,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -770,6 +979,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20029
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDWR02.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -782,6 +992,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -805,6 +1029,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20030
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBWIN75.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -817,6 +1042,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -840,6 +1079,7 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20031
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBBOY75.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -852,6 +1092,20 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -875,5 +1129,6 @@ EXTEND_TOP ~BG3314.BCS~ ~CotSC/better_immersion_beregost/bg3314_v75.baf~
     END ELSE BEGIN
       PATCH_WARN @20032
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
 // ===== END v76 NIGHT SCHEDULE FIX =====

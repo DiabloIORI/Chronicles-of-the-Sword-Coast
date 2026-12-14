@@ -88,5 +88,5 @@ THEN
   RESPONSE #100
     SetGlobal("DH9_ZEPHIRA_FORCED","GLOBAL",1)
     ActionOverride("DHZEPH8",Enemy())
-    ActionOverride("DHZEPH8",AttackReevaluate(Player1,30))
+    ActionOverride("DHZEPH8",AttackReevaluate(NearestEnemyOf(Myself),30))
 END

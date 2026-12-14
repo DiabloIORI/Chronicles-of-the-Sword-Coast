@@ -4,7 +4,7 @@
 // Elven Commoner at 3795,3081, facing west.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBELF18")
 THEN
   RESPONSE #100
@@ -14,7 +14,7 @@ END
 // Female Human Commoner at 3833,3081, facing east.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHUM15")
 THEN
   RESPONSE #100
@@ -24,7 +24,7 @@ END
 // Wandering Halfling Commoner at 2096,715.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHAL17")
 THEN
   RESPONSE #100
@@ -34,7 +34,7 @@ END
 // Orc Commoner at 432,1225, facing east.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBORC12")
 THEN
   RESPONSE #100
@@ -44,7 +44,7 @@ END
 // Orc Commoner at 439,1255, facing east-south.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBORC13")
 THEN
   RESPONSE #100
@@ -54,7 +54,7 @@ END
 // Wandering Kobold Commoner at 1071,629.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBKOB20")
 THEN
   RESPONSE #100
@@ -64,7 +64,7 @@ END
 // Wandering Dwarven Commoner at 569,415.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBDWR17")
 THEN
   RESPONSE #100

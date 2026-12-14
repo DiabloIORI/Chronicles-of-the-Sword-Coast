@@ -185,7 +185,7 @@ COPY_EXISTING ~HOBGBEG1.CRE~ ~override/BNBOUNCE.CRE~
   WRITE_BYTE 0x93 2
 BUT_ONLY_IF_IT_CHANGES
 
-// The guard retains HURGAN's original armor, inventory, dialogue and AI.
+// The guard uses HURGAN as a creature chassis, but does not keep HURGAN's quest equipment.
 // Only the 100 creature soundset slots are copied from Quinn, the existing
 // Dwarf Commoner voice source also used for BIBDWR16 in this component.
 COPY_EXISTING ~QUINN.CRE~ ~override~
@@ -195,7 +195,7 @@ COPY_EXISTING ~QUINN.CRE~ ~override~
   END
 BUT_ONLY_IF_IT_CHANGES
 
-// Guard — based on HURGAN, retaining armor and equipment.
+// Guard — based on HURGAN, equipped with ordinary chain mail and a war hammer.
 COPY_EXISTING ~HURGAN.CRE~ ~override/BNGUARD0.CRE~
   FOR (qc_ng_slot = 0; qc_ng_slot < 100; qc_ng_slot += 1) BEGIN
     WRITE_LONG (0xa4 + (qc_ng_slot * 4)) $qc_nashkel_guard_voice("%qc_ng_slot%")
@@ -212,6 +212,9 @@ COPY_EXISTING ~HURGAN.CRE~ ~override/BNGUARD0.CRE~
   WRITE_BYTE 0x270 128
   WRITE_BYTE 0x92 12
   WRITE_BYTE 0x93 2
+  REMOVE_CRE_ITEMS
+  ADD_CRE_ITEM ~CHAN01~ #0 #0 #0 ~IDENTIFIED~ ~ARMOR~ EQUIP
+  ADD_CRE_ITEM ~HAMM01~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP
 BUT_ONLY_IF_IT_CHANGES
 
 COMPILE ~CotSC/better_immersion_beregost/nashkel_citizens.d~ USING ~CotSC/translation/%LANGUAGE%/better_immersion_beregost/nashkel_citizens.tra~

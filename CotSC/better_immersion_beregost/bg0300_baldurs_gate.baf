@@ -7,7 +7,7 @@
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIB0301")
 THEN
   RESPONSE #100
@@ -16,7 +16,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIB0302")
 THEN
   RESPONSE #100
@@ -25,7 +25,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIB0303")
 THEN
   RESPONSE #100
@@ -34,7 +34,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIB0304")
 THEN
   RESPONSE #100
@@ -43,7 +43,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIB0305")
 THEN
   RESPONSE #100
@@ -59,7 +59,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIB0307")
 THEN
   RESPONSE #100

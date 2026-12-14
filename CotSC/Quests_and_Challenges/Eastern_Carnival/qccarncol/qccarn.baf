@@ -29,3 +29,15 @@ THEN
     CreateCreature("QCSQRL01",[2308.1639],0)
     CreateCreature("QCSQRL02",[1221.1722],0)
 END
+
+// Independent one-shot group: do not respawn after defeat or reopen a completed quest.
+IF
+  Global("QCKEXTRA_SPAWN","GLOBAL",0)
+  !Global("QCALFIE_STATE","GLOBAL",3)
+THEN
+  RESPONSE #100
+    SetGlobal("QCKEXTRA_SPAWN","GLOBAL",1)
+    CreateCreature("QCKOB05",[2545.611],0)
+    CreateCreature("QCKOB06",[2395.385],0)
+    CreateCreature("QCKPR01",[2457.400],0)
+END

@@ -53,6 +53,7 @@ THEN
     ActionOverride("BICGRD03",Attack("OOPAH"))
     ActionOverride("BICGRD04",Attack("OOPAH"))
     ActionOverride("BICGRD05",Attack("OOPAH"))
+    ActionOverride("BICGRD06",Attack("OOPAH"))
 END
 
 IF
@@ -83,15 +84,20 @@ THEN
     CreateCreature("BICSLVR",[3131.2835],12)
 END
 
+// Branwen's BGEE/EET rescue does not provide the custom Branwen_Freed global.
+// The Statue Lover's special greeting is also available by speaking to her.
+// Use a new state value 2: a failed older version may already have set 1.
 IF
   !Global("BIC_STATUE_DONE","GLOBAL",1)
-  Global("Branwen_Freed","GLOBAL",2)
+  Exists("BICSLVR")
   InParty("Branwen")
-  !Global("BIC_STATUE_REACT","GLOBAL",1)
+  Exists("Branwen")
+  !StateCheck("Branwen",STATE_STONE_DEATH)
+  !Global("BIC_STATUE_REACT","GLOBAL",2)
 THEN
   RESPONSE #100
-    SetGlobal("BIC_STATUE_REACT","GLOBAL",1)
-    StartDialogue("BICSLVR",Player1)
+    SetGlobal("BIC_STATUE_REACT","GLOBAL",2)
+    ActionOverride("BICSLVR",StartDialogueNoSet(Player1))
 END
 
 IF
@@ -102,10 +108,30 @@ THEN
 END
 
 IF
-  !Exists("BICORC01")
+  Global("BIC_ORC_SPAWN","GLOBAL",0)
+  Exists("BICORC01")
 THEN
   RESPONSE #100
+    SetGlobal("BIC_ORC_SPAWN","GLOBAL",1)
+END
+
+IF
+  Global("BIC_ORC_SPAWN","GLOBAL",0)
+  GlobalLT("BIC_ORC_STATE","GLOBAL",3)
+  !Exists("BICORC01")
+  !Dead("BICORC01")
+THEN
+  RESPONSE #100
+    SetGlobal("BIC_ORC_SPAWN","GLOBAL",1)
     CreateCreature("BICORC01",[3085.3540],4)
+END
+
+IF
+  Global("BIC_ORC_GUARD_SPAWN","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("BIC_ORC_GUARD_SPAWN","GLOBAL",1)
+    CreateCreature("BICGRD06",[1264.3524],0)
 END
 
 IF

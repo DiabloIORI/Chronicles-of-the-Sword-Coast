@@ -70,7 +70,7 @@ C:CreateItem("QCMEAT")     10 HP
 C:CreateItem("QCSAUSG")    6 HP
 C:CreateItem("QCBREAD")    5 HP
 C:CreateItem("QCCOKIE")    4 HP
-C:CreateItem("QCWATER")   12 HP
+C:CreateItem("QCWATER")   5 HP
 C:CreateItem("QCHONEY")    Trade good
 C:CreateItem("QCCORN")     Trade good
 C:CreateItem("QCEGGS")     Trade good

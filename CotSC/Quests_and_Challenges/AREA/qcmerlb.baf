@@ -1,0 +1,9 @@
+IF
+  Global("QCMERLEE","GLOBAL",3)
+  Global("QCMERLB_SPAWN","GLOBAL",0)
+  !Dead("QCMERLEE_DEAD")
+THEN
+  RESPONSE #100
+    SetGlobal("QCMERLB_SPAWN","GLOBAL",1)
+    CreateCreature("QCMERLB",[143.245],0)
+END

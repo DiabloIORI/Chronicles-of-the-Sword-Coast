@@ -9,6 +9,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -32,6 +46,7 @@
     END ELSE BEGIN
       PATCH_WARN @20108
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHAL13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -44,6 +59,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -67,6 +96,7 @@
     END ELSE BEGIN
       PATCH_WARN @20109
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBELF13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -79,6 +109,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -102,6 +146,7 @@
     END ELSE BEGIN
       PATCH_WARN @20110
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBKOB13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -114,6 +159,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -137,6 +196,7 @@
     END ELSE BEGIN
       PATCH_WARN @20111
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHUM13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -149,6 +209,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -172,6 +246,7 @@
     END ELSE BEGIN
       PATCH_WARN @20112
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBKOB14.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -184,6 +259,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -207,6 +296,7 @@
     END ELSE BEGIN
       PATCH_WARN @20113
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHAL14.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -219,6 +309,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -242,6 +346,7 @@
     END ELSE BEGIN
       PATCH_WARN @20114
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBTIE13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -254,6 +359,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -277,6 +396,7 @@
     END ELSE BEGIN
       PATCH_WARN @20115
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDWR13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -289,6 +409,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -312,6 +446,7 @@
     END ELSE BEGIN
       PATCH_WARN @20116
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHOB13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -324,6 +459,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -347,6 +496,7 @@
     END ELSE BEGIN
       PATCH_WARN @20117
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBPOR12.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -359,6 +509,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -382,6 +546,7 @@
     END ELSE BEGIN
       PATCH_WARN @20118
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBKOB15.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -394,6 +559,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -417,6 +596,7 @@
     END ELSE BEGIN
       PATCH_WARN @20119
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDCK12.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -429,6 +609,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -452,6 +646,7 @@
     END ELSE BEGIN
       PATCH_WARN @20120
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDCK13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -464,6 +659,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -487,6 +696,7 @@
     END ELSE BEGIN
       PATCH_WARN @20121
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHOB14.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -499,6 +709,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -522,6 +746,7 @@
     END ELSE BEGIN
       PATCH_WARN @20122
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBELF14.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -534,6 +759,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -557,6 +796,7 @@
     END ELSE BEGIN
       PATCH_WARN @20123
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBELF15.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -569,6 +809,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -592,6 +846,7 @@
     END ELSE BEGIN
       PATCH_WARN @20124
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHOB15.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -604,6 +859,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -627,6 +896,7 @@
     END ELSE BEGIN
       PATCH_WARN @20125
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBHAL15.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -639,6 +909,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -662,6 +946,7 @@
     END ELSE BEGIN
       PATCH_WARN @20126
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDWR14.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -674,6 +959,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -697,6 +996,7 @@
     END ELSE BEGIN
       PATCH_WARN @20127
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDCK14.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -709,6 +1009,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -732,6 +1046,7 @@
     END ELSE BEGIN
       PATCH_WARN @20128
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBFFO02.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -744,6 +1059,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -767,6 +1096,7 @@
     END ELSE BEGIN
       PATCH_WARN @20129
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBFFO03.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -779,6 +1109,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -802,6 +1146,7 @@
     END ELSE BEGIN
       PATCH_WARN @20130
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBKOB16.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -814,6 +1159,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -837,6 +1196,7 @@
     END ELSE BEGIN
       PATCH_WARN @20131
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBKOB17.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -849,6 +1209,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -872,6 +1246,7 @@
     END ELSE BEGIN
       PATCH_WARN @20132
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBFFO04.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -884,6 +1259,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -907,6 +1296,7 @@
     END ELSE BEGIN
       PATCH_WARN @20133
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDWR15.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -919,6 +1309,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -942,6 +1346,7 @@
     END ELSE BEGIN
       PATCH_WARN @20134
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
   COPY_EXISTING ~BIBDOG13.CRE~ ~override~
     READ_ASCII 0x248 qc76_o0 (8) NULL
@@ -954,6 +1359,20 @@
     PATCH_IF (~%qc76_o2%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o2 ~~ END
     PATCH_IF (~%qc76_o3%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o3 ~~ END
     PATCH_IF (~%qc76_o4%~ STRING_EQUAL ~ ~) BEGIN SPRINT qc76_o4 ~~ END
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o0 ~~ END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o1 ~~ END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o2 ~~ END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o3 ~~ END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~None~) BEGIN SPRINT qc76_o4 ~~ END
+    // Idempotency: if night AI is already assigned in any of the five slots,
+    // do not insert another copy or move any existing scripts.
+    SET qc76_nite_present = 0
+    PATCH_IF (~%qc76_o0%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o1%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o2%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o3%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (~%qc76_o4%~ STRING_EQUAL_CASE ~QC75NITE~) BEGIN SET qc76_nite_present = 1 END
+    PATCH_IF (qc76_nite_present = 0) BEGIN
     PATCH_IF (~%qc76_o0%~ STRING_EQUAL ~~) BEGIN
       WRITE_ASCII 0x248 ~QC75NITE~ #8
     END ELSE PATCH_IF (~%qc76_o1%~ STRING_EQUAL ~~) BEGIN
@@ -977,5 +1396,6 @@
     END ELSE BEGIN
       PATCH_WARN @20135
     END
+    END // qc76_nite_present = 0
   BUT_ONLY_IF_IT_CHANGES
 // ===== END v76 NIGHT SCHEDULE FIX =====

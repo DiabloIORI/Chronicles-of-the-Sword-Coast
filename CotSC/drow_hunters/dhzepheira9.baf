@@ -7,5 +7,5 @@ IF
 THEN
   RESPONSE #100
     Enemy()
-    AttackReevaluate(Player1,30)
+    AttackReevaluate(NearestEnemyOf(Myself),30)
 END

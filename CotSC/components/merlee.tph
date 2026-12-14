@@ -30,6 +30,31 @@ COPY_EXISTING ~BANDIT.CRE~ ~override/QCMERLEE.CRE~
   ADD_CRE_ITEM ~SW1H07~ #0 #0 #0 ~IDENTIFIED~ ~WEAPON1~ EQUIP
   WRITE_ASCII 0x280 ~QCMERLEE_DEAD~ #32
 
+// Follow-up after the player's explicit bandit advice only.
+ACTION_IF NOT FILE_EXISTS_IN_GAME ~BG1906.ARE~ BEGIN
+  FAIL ~Merlee's bandit follow-up requires BG1906.ARE.~
+END
+COPY_EXISTING ~QCMERLEE.CRE~ ~override/QCMERLB.CRE~
+  WRITE_ASCII 0x280 ~QCMERLB~ #32
+BUT_ONLY_IF_IT_CHANGES
+
 COMPILE ~CotSC/Quests_and_Challenges/DLG/QCMERLEE.D~ USING ~CotSC/translation/%LANGUAGE%/Quests_and_Challenges/DLG/QCMERLEE.TRA~
 
 EXTEND_TOP ~BG3300.BCS~ ~CotSC/Quests_and_Challenges/AREA/BG3300.baf~
+
+// Respect the actual area script, including an originally scriptless tent.
+COPY_EXISTING ~BG1906.ARE~ ~override~
+  READ_ASCII 0x94 qc_merlee_area_script (8) NULL
+  PATCH_IF (FILE_EXISTS_IN_GAME ~%qc_merlee_area_script%.BCS~) BEGIN
+    SET qc_merlee_extend = 1
+  END ELSE BEGIN
+    SET qc_merlee_extend = 0
+    WRITE_ASCII 0x94 ~QCMERLB~ #8
+  END
+BUT_ONLY_IF_IT_CHANGES
+
+ACTION_IF (qc_merlee_extend = 1) BEGIN
+  EXTEND_TOP ~%qc_merlee_area_script%.BCS~ ~CotSC/Quests_and_Challenges/AREA/qcmerlb.baf~
+END ELSE BEGIN
+  COMPILE ~CotSC/Quests_and_Challenges/AREA/qcmerlb.baf~
+END

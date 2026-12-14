@@ -8,7 +8,7 @@
 // Female Elven Commoner at 467,1454, facing west.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0701")
 THEN
   RESPONSE #100
@@ -18,7 +18,7 @@ END
 // Hobgoblin Commoner at 425,1455, facing east.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0702")
 THEN
   RESPONSE #100
@@ -28,7 +28,7 @@ END
 // Wandering dog at 1190,1377.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0703")
 THEN
   RESPONSE #100
@@ -38,7 +38,7 @@ END
 // Orc Commoner at 1419,2645, facing east.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0704")
 THEN
   RESPONSE #100
@@ -48,7 +48,7 @@ END
 // Wandering Gnome Commoner at 958,3115.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0705")
 THEN
   RESPONSE #100
@@ -58,7 +58,7 @@ END
 // Kobold Commoner at 2266,2381, facing east.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0706")
 THEN
   RESPONSE #100
@@ -68,7 +68,7 @@ END
 // Kobold Commoner at 2296,2381, facing west.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0707")
 THEN
   RESPONSE #100
@@ -78,7 +78,7 @@ END
 // Wandering Halfling Commoner at 2938,2590.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0708")
 THEN
   RESPONSE #100
@@ -88,7 +88,7 @@ END
 // Wandering female Dwarf Commoner at 3875,3054.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0709")
 THEN
   RESPONSE #100
@@ -98,7 +98,7 @@ END
 // Wandering Half Ogre Commoner at 2516,1432.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0710")
 THEN
   RESPONSE #100
@@ -108,7 +108,7 @@ END
 // Wandering Kobold Commoner at 3531,1505.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0711")
 THEN
   RESPONSE #100
@@ -128,7 +128,7 @@ END
 // Wandering Elven boy at 3640,302.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0713")
 THEN
   RESPONSE #100
@@ -138,7 +138,7 @@ END
 // Half Elf Commoner at 2846,358, facing west.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0714")
 THEN
   RESPONSE #100
@@ -148,7 +148,7 @@ END
 // Female Human Commoner at 2826,358, facing west.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0715")
 THEN
   RESPONSE #100
@@ -158,7 +158,7 @@ END
 // Wandering Hobgoblin Commoner at 1991,321.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0716")
 THEN
   RESPONSE #100
@@ -168,7 +168,7 @@ END
 // Wandering cat at 918,825.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BGBG0717")
 THEN
   RESPONSE #100

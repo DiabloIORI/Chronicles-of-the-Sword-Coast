@@ -5,7 +5,7 @@
 // No coordinate was specified; placed in an open-looking interior position near the existing rooms.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBELF02")
 THEN
   RESPONSE #100

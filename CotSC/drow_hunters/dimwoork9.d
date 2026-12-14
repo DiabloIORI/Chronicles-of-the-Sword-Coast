@@ -9,5 +9,5 @@ IF ~True()~ THEN DHDIMW9 0
 @120
 == VICONJ @121
 == DHDIMW9 @122
-DO ~SetGlobal("DH9_TRIST_FIGHT","GLOBAL",1) Enemy() ActionOverride("DHZEPH8",Enemy()) AttackReevaluate(Player1,30) ActionOverride("DHZEPH8",AttackReevaluate(Player1,30))~
+DO ~SetGlobal("DH9_TRIST_FIGHT","GLOBAL",1) Enemy() ActionOverride("DHZEPH8",Enemy()) AttackReevaluate(NearestEnemyOf(Myself),30) ActionOverride("DHZEPH8",AttackReevaluate(NearestEnemyOf(Myself),30))~
 EXIT

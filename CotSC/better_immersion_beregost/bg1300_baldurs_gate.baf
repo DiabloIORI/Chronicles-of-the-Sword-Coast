@@ -5,7 +5,7 @@
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBFFO01")
 THEN
   RESPONSE #100
@@ -14,7 +14,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHAL13")
 THEN
   RESPONSE #100
@@ -23,7 +23,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBELF13")
 THEN
   RESPONSE #100
@@ -32,7 +32,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBKOB13")
 THEN
   RESPONSE #100
@@ -41,7 +41,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHUM13")
 THEN
   RESPONSE #100
@@ -50,7 +50,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBKOB14")
 THEN
   RESPONSE #100
@@ -59,7 +59,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHAL14")
 THEN
   RESPONSE #100
@@ -68,7 +68,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBTIE13")
 THEN
   RESPONSE #100
@@ -77,7 +77,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBDWR13")
 THEN
   RESPONSE #100
@@ -86,7 +86,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHOB13")
 THEN
   RESPONSE #100

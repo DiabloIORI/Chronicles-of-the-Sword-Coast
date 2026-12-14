@@ -271,26 +271,62 @@ COPY_EXISTING ~BG5201.ARE~ ~override/BG5201.ARE~
       fj_destination_name = QCFIRIN
   END
 
-  // Lara: just east of the new stairs, facing north. Her ARE actor override script
-  // uses the proven Kira/Delcia pattern: See([PC]) and LastSeenBy(Myself),
-  // so she approaches and warns whichever party member she sees first.
-  // The dialogue then uses EscapeArea(), which removes her after the warning.
-  LPF fj_are_structure
-    INT_VAR
-      fj_loc_x = 130
-      fj_loc_y = 856
-      fj_dest_x = 130
-      fj_dest_y = 856
-      fj_orientation = 8
-    STR_VAR
-      fj_structure_type = actor
-      fj_name = QCFLARA
-      fj_cre_resref = QCFLARA
-      fj_dlg_resref = QCFLARA
-      fj_bcs_override = QCFLARS
+  // Reinstall-safe Lara: retain ONE existing area actor (by unique ARE actor name),
+  // removing extras left by older builds. Add a new actor only if absent.
+  // Iterate backwards; fj_are_structure may repack area offsets after deletion.
+  READ_SHORT 0x58 qcf_lara_num
+  SET qcf_lara_found = 0
+  FOR (qcf_i = qcf_lara_num - 1; qcf_i >= 0; qcf_i -= 1) BEGIN
+    READ_LONG 0x54 qcf_lara_off
+    READ_ASCII (qcf_lara_off + qcf_i * 0x110) qcf_actor_name (32) NULL
+    PATCH_IF (~%qcf_actor_name%~ STRING_EQUAL_CASE ~QCFLARA~) BEGIN
+      PATCH_IF (qcf_lara_found == 0) BEGIN
+        SET qcf_lara_found = 1
+      END ELSE BEGIN
+        LPF fj_are_structure
+          INT_VAR fj_delete_mode = qcf_i
+          STR_VAR fj_structure_type = actor
+        END
+      END
+    END
+  END
+  PATCH_IF (qcf_lara_found == 0) BEGIN
+    LPF fj_are_structure
+      INT_VAR
+        fj_loc_x = 130
+        fj_loc_y = 856
+        fj_dest_x = 130
+        fj_dest_y = 856
+        fj_orientation = 8
+      STR_VAR
+        fj_structure_type = actor
+        fj_name = QCFLARA
+        fj_cre_resref = QCFLARA
+        fj_dlg_resref = QCFLARA
+        fj_bcs_override = QCFLARS
+    END
   END
 
-  // Dungeon-map marker for the newly connected lower level.
-  ADD_MAP_NOTE #55 #872 ~orange~
-    ~Lower Level~
+  // Reinstall-safe map note. Keep a single note at CotSC's stair marker;
+  // remove extras so reapplying the mod does not show "Lower Level" twice.
+  READ_LONG 0xc8 qcf_note_num
+  SET qcf_note_found = 0
+  FOR (qcf_i = qcf_note_num - 1; qcf_i >= 0; qcf_i -= 1) BEGIN
+    READ_LONG 0xc4 qcf_note_off
+    READ_SHORT (qcf_note_off + qcf_i * 0x34) qcf_note_x
+    READ_SHORT (qcf_note_off + qcf_i * 0x34 + 2) qcf_note_y
+    PATCH_IF (qcf_note_x == 55) AND (qcf_note_y == 872) BEGIN
+      PATCH_IF (qcf_note_found == 0) BEGIN
+        SET qcf_note_found = 1
+      END ELSE BEGIN
+        LPF fj_are_structure
+          INT_VAR fj_delete_mode = qcf_i
+          STR_VAR fj_structure_type = note
+        END
+      END
+    END
+  END
+  PATCH_IF (qcf_note_found == 0) BEGIN
+    ADD_MAP_NOTE #55 #872 ~orange~ ~Lower Level~
+  END
 BUT_ONLY_IF_IT_CHANGES

@@ -23,7 +23,7 @@ COPY_EXISTING ~MISC97.ITM~ ~override/QFIBWVEN.ITM~
   WRITE_LONG 0x34 1
   WRITE_SHORT 0x38 1
   WRITE_ASCII 0x3a ~QFIBWVEN~ #8
-  WRITE_ASCII 0x44 ~QFIBWVEN~ #8
+  WRITE_ASCII 0x44 ~QCGBWVEN~ #8 // Separate 32x32 ground icon
   WRITE_LONG 0x4c 0
   WRITE_ASCII 0x58 ~QFIBWVEN~ #8
 
@@ -35,7 +35,7 @@ COPY_EXISTING ~MISC97.ITM~ ~override/QFIRIPBK.ITM~
   WRITE_LONG 0x34 1
   WRITE_SHORT 0x38 1
   WRITE_ASCII 0x3a ~QFIRIPBK~ #8
-  WRITE_ASCII 0x44 ~QFIRIPBK~ #8
+  WRITE_ASCII 0x44 ~QCGRIPBK~ #8 // Separate 32x32 ground icon
   WRITE_LONG 0x4c 0
   WRITE_ASCII 0x58 ~QFIRIPBK~ #8
 
@@ -47,7 +47,7 @@ COPY_EXISTING ~MISC97.ITM~ ~override/QFISPPOI.ITM~
   WRITE_LONG 0x34 1
   WRITE_SHORT 0x38 1
   WRITE_ASCII 0x3a ~QFISPPOI~ #8
-  WRITE_ASCII 0x44 ~QFISPPOI~ #8
+  WRITE_ASCII 0x44 ~QCGSPPOI~ #8 // Separate 32x32 ground icon
   WRITE_LONG 0x4c 0
   WRITE_ASCII 0x58 ~QFISPPOI~ #8
 
@@ -59,7 +59,7 @@ COPY_EXISTING ~MISC97.ITM~ ~override/QFIDSWIN.ITM~
   WRITE_LONG 0x34 1
   WRITE_SHORT 0x38 1
   WRITE_ASCII 0x3a ~QFIDSWIN~ #8
-  WRITE_ASCII 0x44 ~QFIDSWIN~ #8
+  WRITE_ASCII 0x44 ~QCGDSWIN~ #8 // Separate 32x32 ground icon
   WRITE_LONG 0x4c 0
   WRITE_ASCII 0x58 ~QFIDSWIN~ #8
 
@@ -76,7 +76,7 @@ COPY_EXISTING ~MISC97.ITM~ ~override/QFIGLROS.ITM~
   WRITE_LONG 0x34 1
   WRITE_SHORT 0x38 1
   WRITE_ASCII 0x3a ~QFIGLROS~ #8
-  WRITE_ASCII 0x44 ~QFIGLROS~ #8
+  WRITE_ASCII 0x44 ~QCGGLROS~ #8 // Separate 32x32 ground icon
   WRITE_LONG 0x4c 0
   WRITE_ASCII 0x58 ~QFIGLROS~ #8
 
@@ -88,7 +88,7 @@ COPY_EXISTING ~MISC97.ITM~ ~override/QFIDBRAN.ITM~
   WRITE_LONG 0x34 1
   WRITE_SHORT 0x38 1
   WRITE_ASCII 0x3a ~QFIDBRAN~ #8
-  WRITE_ASCII 0x44 ~QFIDBRAN~ #8
+  WRITE_ASCII 0x44 ~QCGDBRAN~ #8 // Separate 32x32 ground icon
   WRITE_LONG 0x4c 0
   WRITE_ASCII 0x58 ~QFIDBRAN~ #8
 
@@ -100,7 +100,7 @@ COPY_EXISTING ~MISC97.ITM~ ~override/QFILURGM.ITM~
   WRITE_LONG 0x34 1
   WRITE_SHORT 0x38 1
   WRITE_ASCII 0x3a ~QFILURGM~ #8
-  WRITE_ASCII 0x44 ~QFILURGM~ #8
+  WRITE_ASCII 0x44 ~QCGLURGM~ #8 // Separate 32x32 ground icon
   WRITE_LONG 0x4c 0
   WRITE_ASCII 0x58 ~QFILURGM~ #8
 
@@ -112,18 +112,26 @@ COPY_EXISTING ~MISC97.ITM~ ~override/QFITRCLW.ITM~
   WRITE_LONG 0x34 1
   WRITE_SHORT 0x38 1
   WRITE_ASCII 0x3a ~QFITRCLW~ #8
-  WRITE_ASCII 0x44 ~QFITRCLW~ #8
+  WRITE_ASCII 0x44 ~QCGTRCLW~ #8 // Separate 32x32 ground icon
   WRITE_LONG 0x4c 0
   WRITE_ASCII 0x58 ~QFITRCLW~ #8
 
 COPY ~CotSC/quest_for_ingredients/QFIBWVEN.BAM~ ~override/QFIBWVEN.BAM~
+COPY ~CotSC/quest_for_ingredients/ground_icons/QCGBWVEN.BAM~ ~override/QCGBWVEN.BAM~
 COPY ~CotSC/quest_for_ingredients/QFIRIPBK.BAM~ ~override/QFIRIPBK.BAM~
+COPY ~CotSC/quest_for_ingredients/ground_icons/QCGRIPBK.BAM~ ~override/QCGRIPBK.BAM~
 COPY ~CotSC/quest_for_ingredients/QFISPPOI.BAM~ ~override/QFISPPOI.BAM~
+COPY ~CotSC/quest_for_ingredients/ground_icons/QCGSPPOI.BAM~ ~override/QCGSPPOI.BAM~
 COPY ~CotSC/quest_for_ingredients/QFIDSWIN.BAM~ ~override/QFIDSWIN.BAM~
+COPY ~CotSC/quest_for_ingredients/ground_icons/QCGDSWIN.BAM~ ~override/QCGDSWIN.BAM~
 COPY ~CotSC/quest_for_ingredients/QFIDBRAN.BAM~ ~override/QFIDBRAN.BAM~
+COPY ~CotSC/quest_for_ingredients/ground_icons/QCGDBRAN.BAM~ ~override/QCGDBRAN.BAM~
 COPY ~CotSC/quest_for_ingredients/QFILURGM.BAM~ ~override/QFILURGM.BAM~
+COPY ~CotSC/quest_for_ingredients/ground_icons/QCGLURGM.BAM~ ~override/QCGLURGM.BAM~
 COPY ~CotSC/quest_for_ingredients/QFIGLROS.BAM~ ~override/QFIGLROS.BAM~
+COPY ~CotSC/quest_for_ingredients/ground_icons/QCGGLROS.BAM~ ~override/QCGGLROS.BAM~
 COPY ~CotSC/quest_for_ingredients/QFITRCLW.BAM~ ~override/QFITRCLW.BAM~
+COPY ~CotSC/quest_for_ingredients/ground_icons/QCGTRCLW.BAM~ ~override/QCGTRCLW.BAM~
 
 // Quentin quest content is part of the same Quest for Ingredients component.
 

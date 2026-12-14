@@ -1,6 +1,6 @@
 README
 
-VERSION: 1.4
+VERSION: 1.6
 AUTHOR: HOTARU & MAPEK
 GAME: BGEET
 
@@ -219,6 +219,11 @@ Jastey, Acifer and LavaDelVortel for few advices on how to handle things during 
 PLEASE, LET ME KNOW IF ANY BUGS OR CRASHES OCCUR AND IF A CRASH HAPPENS, SENT ME THE CRASH DUMP. IT WILL BE EASIER TO FIND THE CULPRIT.
 
 CHANGELOG:
+V1.6 - Fixed evening schedules and missing BG0304 commoner; corrected duplicate Lara/map notes in BG5201, Branwen/Statue Lover, Githyanki text, Cedric Shan, Nashkel guard equipment, drow hunter targeting, Quentin ingredient ground icons, waterskin healing (5 HP), and Auntie Ethel altar locking.
+       Added Merlee bandit follow-up, three Eastern Carnival kobolds and updated Alfie's objective, reduced Halbazzer's Alphyra-related charge to 2,500 gold, and added a Carnival orc/guard encounter.
+
+V1.5 - Folder cleaning, fixes and corrections to make the mod more friendly for Project Infinity modding etc (by panshaigan - many thanks!)
+
 V1.4 - Added Chinese (simplified) translations (by MephistoSatanDevil), removed useless .bak files so they don't litter the folder
 
 V1.3 - Fixed a redundant line, cleared obsolete _setup_tools folder, applied safeguards on components so they don't accidentally install on non EET.

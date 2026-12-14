@@ -5,7 +5,7 @@
 // Gnome Citizen at 3799,2526, facing west.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBGNOME")
 THEN
   RESPONSE #100
@@ -15,7 +15,7 @@ END
 // Halfling Citizen at 4569,3127, wandering.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHAL01")
 THEN
   RESPONSE #100
@@ -25,7 +25,7 @@ END
 // Halfling Citizen at 2354,2239, wandering.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHAL02")
 THEN
   RESPONSE #100
@@ -35,7 +35,7 @@ END
 // Betsie Finkle at 1133,3499, facing east.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBETSY")
 THEN
   RESPONSE #100
@@ -45,7 +45,7 @@ END
 // Elven Commoner at 1387,1482, facing south.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBELF01")
 THEN
   RESPONSE #100
@@ -55,7 +55,7 @@ END
 // Female Halfling Citizen at 2162,1726, wandering, facing west initially.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHAL03")
 THEN
   RESPONSE #100
@@ -65,7 +65,7 @@ END
 // Dog #1 at 2302,745, facing east.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBDOG01")
 THEN
   RESPONSE #100
@@ -75,7 +75,7 @@ END
 // Dog #2 at 4137,933, facing south.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBDOG02")
 THEN
   RESPONSE #100
@@ -85,7 +85,7 @@ END
 // Dwarf Commoner at 4750,1600, wandering.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBDWR01")
 THEN
   RESPONSE #100
@@ -95,7 +95,7 @@ END
 // Halfling Citizen at 2725,2249, standing, facing south.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHAL04")
 THEN
   RESPONSE #100
@@ -105,7 +105,7 @@ END
 // Halfling Citizen at 2725,2274, standing, facing north.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHAL05")
 THEN
   RESPONSE #100
@@ -115,7 +115,7 @@ END
 // v75 added civilian spawns.
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBHLF75")
 THEN
   RESPONSE #100
@@ -124,7 +124,7 @@ END
 
 IF
   TimeGT(5)
-  TimeLT(18)
+  TimeLT(22)
   !Exists("BIBKAV75")
 THEN
   RESPONSE #100
