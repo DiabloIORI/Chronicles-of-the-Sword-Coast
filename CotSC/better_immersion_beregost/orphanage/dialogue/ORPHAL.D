@@ -137,7 +137,7 @@ END
 
 IF ~Global("ORPHAN_FLOWER_FOUND","GLOBAL",1) Global("ORPHAN_QUEST_DONE","GLOBAL",0)~ THEN BEGIN 33
   SAY @142
-  IF ~~ THEN DO ~SetGlobal("ORPHAN_QUEST_DONE","GLOBAL",1) SetGlobal("ORPHAN_MYSTERY","GLOBAL",4) GiveGoldForce(1000) AddExperienceParty(5000) ReputationInc(1) EraseJournalEntry(@100)~ SOLVED_JOURNAL @101 EXIT
+  IF ~~ THEN DO ~SetGlobal("ORPHAN_QUEST_DONE","GLOBAL",1) SetGlobal("ORPHAN_MYSTERY","GLOBAL",4) GiveGoldForce(1000) AddExperienceParty(500) ReputationInc(1) EraseJournalEntry(@100)~ SOLVED_JOURNAL @101 EXIT
 END
 
 // Proven multi-companion interjection pattern from the working Q&C / sewer code.

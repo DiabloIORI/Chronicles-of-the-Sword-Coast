@@ -5,7 +5,8 @@ IF ~Global("QCCADOK_TALKED","LOCALS",1)~ THEN BEGIN 0
   IF ~~ THEN REPLY @2 GOTO 1
   IF ~~ THEN REPLY @3 GOTO 3
   IF ~~ THEN REPLY @4 GOTO 5
-  IF ~~ THEN REPLY @5 GOTO 7
+  IF ~GlobalGT("Chapter","GLOBAL",5)~ THEN REPLY @5 GOTO 7
+  IF ~GlobalLT("Chapter","GLOBAL",6)~ THEN REPLY @5 GOTO CADOK_EARLY_EXIT
 END
 
 IF ~~ THEN BEGIN 1
@@ -18,7 +19,8 @@ IF ~~ THEN BEGIN 2
   IF ~~ THEN REPLY @8 GOTO 1
   IF ~~ THEN REPLY @9 GOTO 3
   IF ~~ THEN REPLY @10 GOTO 5
-  IF ~~ THEN REPLY @11 GOTO 7
+  IF ~GlobalGT("Chapter","GLOBAL",5)~ THEN REPLY @11 GOTO 7
+  IF ~GlobalLT("Chapter","GLOBAL",6)~ THEN REPLY @11 GOTO CADOK_EARLY_EXIT
 END
 
 IF ~~ THEN BEGIN 3
@@ -31,7 +33,8 @@ IF ~~ THEN BEGIN 4
   IF ~~ THEN REPLY @14 GOTO 1
   IF ~~ THEN REPLY @15 GOTO 3
   IF ~~ THEN REPLY @16 GOTO 5
-  IF ~~ THEN REPLY @17 GOTO 7
+  IF ~GlobalGT("Chapter","GLOBAL",5)~ THEN REPLY @17 GOTO 7
+  IF ~GlobalLT("Chapter","GLOBAL",6)~ THEN REPLY @17 GOTO CADOK_EARLY_EXIT
 END
 
 IF ~~ THEN BEGIN 5
@@ -44,7 +47,8 @@ IF ~~ THEN BEGIN 6
   IF ~~ THEN REPLY @20 GOTO 1
   IF ~~ THEN REPLY @21 GOTO 3
   IF ~~ THEN REPLY @22 GOTO 5
-  IF ~~ THEN REPLY @23 GOTO 7
+  IF ~GlobalGT("Chapter","GLOBAL",5)~ THEN REPLY @23 GOTO 7
+  IF ~GlobalLT("Chapter","GLOBAL",6)~ THEN REPLY @23 GOTO CADOK_EARLY_EXIT
 END
 
 IF ~~ THEN BEGIN 7
@@ -68,6 +72,12 @@ IF ~~ THEN BEGIN 10
   IF ~~ THEN DO ~Enemy() RunAwayFromNoLeaveArea(Player1,120)~ EXIT
 END
 
+
+// Before Chapter 6, Cadok does not reveal the protagonist's heritage.
+IF ~~ THEN BEGIN CADOK_EARLY_EXIT
+  SAY @43
+  IF ~~ THEN EXIT
+END
 
 // Cadok party interjections. Use I_C_T3, the same multi-condition
 // interjection mechanism used by the verified Better Immersion dialogues.

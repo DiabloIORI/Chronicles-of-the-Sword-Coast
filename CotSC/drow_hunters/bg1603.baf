@@ -1,27 +1,28 @@
-// BG1603 - Peter's letter is created in Container 1 only after Dimwoork's letter
-// has actually been collected by the party. Once DHNOTE2 is taken, Viconia reacts
-// exactly once as before.
+// BG1603 - remember Dimwoork's collected clue even if the party discarded it.
+// Preserve the original inventory fallback for saves with an unread letter.
+// Once DHNOTE2 is taken, Viconia reacts exactly once as before.
 IF
   Global("DH8_PETER_NOTE_PLACED","BG1603",0)
-  PartyHasItem("DHNOTE1")
+  Global("DH7_CLUE2","GLOBAL",0)
+  !PartyHasItem("DHNOTE2")
+  OR(3)
+    Global("DH8_FIRST_LETTER_TALKED","GLOBAL",1)
+    Global("DH7_VICONIA_1","GLOBAL",1)
+    PartyHasItem("DHNOTE1")
 THEN
   RESPONSE #100
     ActionOverride("Container1",CreateItem("DHNOTE2",0,0,0))
     SetGlobal("DH8_PETER_NOTE_PLACED","BG1603",1)
 END
 
+// Record pickup once; the global scheduler starts the conversation safely.
 IF
   Global("DH7_PETER_NOTE","BG1603",0)
   Global("DH7_CLUE2","GLOBAL",0)
-  Global("DH7_CLUE2_STARTED","GLOBAL",0)
   PartyHasItem("DHNOTE2")
-  InParty("VICONIA")
 THEN
   RESPONSE #100
     SetGlobal("DH7_PETER_NOTE","BG1603",1)
     SetGlobal("DH7_CLUE2","GLOBAL",1)
-    SetGlobal("DH7_CLUE2_STARTED","GLOBAL",1)
-    ActionOverride("VICONIA",FaceObject(Player1))
-    ActionOverride("VICONIA",Wait(1))
-    ActionOverride("VICONIA",StartDialog("DHVICON",Player1))
+    Continue()
 END

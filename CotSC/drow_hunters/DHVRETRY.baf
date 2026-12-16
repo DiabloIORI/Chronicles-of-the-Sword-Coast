@@ -1,0 +1,85 @@
+// Drow Hunters: register the first letter globally and retry interrupted
+// Viconia conversations after combat. Existing completion variables are
+// written by DHVICON's dialogue exits, not by these start attempts.
+// DH8_FIRST_LETTER_TALKED is the legacy proof that the first clue was found.
+
+IF
+  Global("DH8_FIRST_LETTER_TALKED","GLOBAL",0)
+  Global("DH7_VICONIA_1","GLOBAL",0)
+  PartyHasItem("DHNOTE1")
+THEN
+  RESPONSE #100
+    SetGlobal("DH8_FIRST_LETTER_TALKED","GLOBAL",1)
+    Continue()
+END
+
+// first clue: start or retry until the corresponding dialogue exit completes.
+IF
+  OR(2)
+    Global("DH8_FIRST_LETTER_TALKED","GLOBAL",1)
+    Global("DH7_CLUE1_STARTED","GLOBAL",1)
+  Global("DH7_VICONIA_1","GLOBAL",0)
+  InParty("VICONIA")
+  IsValidForPartyDialog("VICONIA")
+  CombatCounter(0)
+  OR(2)
+    Global("DH17_VIC_RETRY","GLOBAL",0)
+    RealGlobalTimerExpired("DH17_VIC_RETRY","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("DH7_CLUE1_STARTED","GLOBAL",1)
+    RealSetGlobalTimer("DH17_VIC_RETRY","GLOBAL",8)
+    ActionOverride("VICONIA",StartDialogOverride("DHVICON",Player1))
+END
+
+// Peter clue: start or retry until the corresponding dialogue exit completes.
+IF
+  Global("DH7_CLUE2","GLOBAL",1)
+  Global("DH7_VICONIA_2","GLOBAL",0)
+  InParty("VICONIA")
+  IsValidForPartyDialog("VICONIA")
+  CombatCounter(0)
+  OR(2)
+    Global("DH17_VIC_RETRY","GLOBAL",0)
+    RealGlobalTimerExpired("DH17_VIC_RETRY","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("DH7_CLUE2_STARTED","GLOBAL",1)
+    RealSetGlobalTimer("DH17_VIC_RETRY","GLOBAL",8)
+    ActionOverride("VICONIA",StartDialogOverride("DHVICON",Player1))
+END
+
+// Davaeorn clue: start or retry until the corresponding dialogue exit completes.
+IF
+  Global("DH7_CLUE3","GLOBAL",1)
+  Global("DH7_VICONIA_3","GLOBAL",0)
+  InParty("VICONIA")
+  IsValidForPartyDialog("VICONIA")
+  CombatCounter(0)
+  OR(2)
+    Global("DH17_VIC_RETRY","GLOBAL",0)
+    RealGlobalTimerExpired("DH17_VIC_RETRY","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("DH7_CLUE3_STARTED","GLOBAL",1)
+    RealSetGlobalTimer("DH17_VIC_RETRY","GLOBAL",8)
+    ActionOverride("VICONIA",StartDialogOverride("DHVICON",Player1))
+END
+
+// final conversation: start or retry until the corresponding dialogue exit completes.
+IF
+  Global("DH7_FINAL","GLOBAL",1)
+  Global("DH7_CLUE3","GLOBAL",1)
+  Global("DH7_FINAL_TALK","GLOBAL",0)
+  InParty("VICONIA")
+  IsValidForPartyDialog("VICONIA")
+  CombatCounter(0)
+  OR(2)
+    Global("DH17_VIC_RETRY","GLOBAL",0)
+    RealGlobalTimerExpired("DH17_VIC_RETRY","GLOBAL")
+THEN
+  RESPONSE #100
+    SetGlobal("DH7_FINAL_STARTED","GLOBAL",1)
+    RealSetGlobalTimer("DH17_VIC_RETRY","GLOBAL",8)
+    ActionOverride("VICONIA",StartDialogOverride("DHVICON",Player1))
+END

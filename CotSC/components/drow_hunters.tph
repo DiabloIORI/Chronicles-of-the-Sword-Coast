@@ -99,4 +99,7 @@ EXTEND_TOP ~BG0011.BCS~ ~CotSC/drow_hunters/bg0011.baf~ USING ~CotSC/translation
 EXTEND_TOP ~BG1603.BCS~ ~CotSC/drow_hunters/bg1603.baf~ USING ~CotSC/translation/%LANGUAGE%/drow_hunters/drow_hunters.tra~
 EXTEND_TOP ~BG1803.BCS~ ~CotSC/drow_hunters/bg1803.baf~ USING ~CotSC/translation/%LANGUAGE%/drow_hunters/drow_hunters.tra~
 
+// Global, quest-gated retry scheduler; no changes to Viconia's own scripts.
+EXTEND_TOP ~BALDUR.BCS~ ~CotSC/drow_hunters/DHVRETRY.baf~
+
 COMPILE ~CotSC/drow_hunters/interjections.d~ USING ~CotSC/translation/%LANGUAGE%/drow_hunters/drow_hunters.tra~
